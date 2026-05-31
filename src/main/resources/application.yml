@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: agenda-telefonica
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agenda
+    username: agenda
+    password: agenda
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+server:
+  port: 8080
