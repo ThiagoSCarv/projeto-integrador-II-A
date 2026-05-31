@@ -1,0 +1,123 @@
+type: collection.insomnia.rest/5.0
+name: Agenda Telefônica
+meta:
+  id: wrk_agenda_telefonica
+  created: 1748716200000
+  modified: 1748716200000
+  description: Coleção de rotas da API da Agenda Telefônica (Projeto Integrador II-A)
+collection:
+  - name: Contatos
+    meta:
+      id: fld_contatos
+      created: 1748716200000
+      modified: 1748716200000
+    children:
+      - url: "{{ _.base_url }}/contatos"
+        name: Cadastrar contato
+        meta:
+          id: req_cadastrar
+          created: 1748716200000
+          modified: 1748716200000
+          sortKey: -1748716200000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "João da Silva",
+              "telefone": "(11) 91234-5678",
+              "email": "joao.silva@example.com"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        description: |-
+          US1 - Cadastra um novo contato.
+          Campos 'nome' e 'telefone' são obrigatórios (NotBlank).
+          Campo 'email' é obrigatório (NotBlank) e validado como e-mail.
+          Retorna 201 Created com o contato criado.
+      - url: "{{ _.base_url }}/contatos"
+        name: Listar todos os contatos
+        meta:
+          id: req_listar
+          created: 1748716200000
+          modified: 1748716200000
+          sortKey: -1748716199000
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        description: |-
+          US2 - Lista todos os contatos cadastrados.
+          Retorna 200 OK com a lista de contatos.
+      - url: "{{ _.base_url }}/contatos"
+        name: Buscar contato por nome
+        meta:
+          id: req_buscar
+          created: 1748716200000
+          modified: 1748716200000
+          sortKey: -1748716198000
+        method: GET
+        parameters:
+          - name: nome
+            value: João
+            disabled: false
+        headers:
+          - name: Accept
+            value: application/json
+        description: |-
+          US3 - Busca contatos pelo parâmetro de query 'nome'.
+          Retorna 200 OK com os contatos correspondentes.
+      - url: "{{ _.base_url }}/contatos/1"
+        name: Atualizar contato
+        meta:
+          id: req_atualizar
+          created: 1748716200000
+          modified: 1748716200000
+          sortKey: -1748716197000
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "João da Silva Júnior",
+              "telefone": "(11) 99876-5432",
+              "email": "joao.junior@example.com"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        description: |-
+          US4 - Atualiza um contato existente pelo {id} na URL.
+          Campos 'nome' e 'telefone' são obrigatórios (NotBlank).
+          Campo 'email' é obrigatório (NotBlank) e validado como e-mail.
+          Retorna 200 OK com o contato atualizado.
+      - url: "{{ _.base_url }}/contatos"
+        name: Remover contato por nome
+        meta:
+          id: req_remover
+          created: 1748716200000
+          modified: 1748716200000
+          sortKey: -1748716196000
+        method: DELETE
+        parameters:
+          - name: nome
+            value: João da Silva
+            disabled: false
+        description: |-
+          US5 - Remove contato(s) pelo parâmetro de query 'nome' (match exato, case-insensitive).
+          Retorna 204 No Content em caso de sucesso, ou 404 Not Found se nenhum contato for encontrado.
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_default
+    created: 1748716200000
+    modified: 1748716200000
+environments:
+  name: Base Environment
+  meta:
+    id: env_base
+    created: 1748716200000
+    modified: 1748716200000
+  data:
+    base_url: http://localhost:8080
