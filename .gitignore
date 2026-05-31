@@ -1,0 +1,17 @@
+# Build
+target/
+
+# Maven
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Claude
+.claude/
+
+# OS
+.DS_Store
